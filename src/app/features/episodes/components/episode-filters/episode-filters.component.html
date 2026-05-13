@@ -1,0 +1,29 @@
+<section class="filters" aria-label="Filtros de episodios">
+  <label class="filters__control">
+    <span>Buscar por nombre o codigo</span>
+    <input
+      type="text"
+      [value]="query"
+      (input)="onQueryInput($event)"
+      placeholder="Ej: Pilot o S01E01"
+    />
+  </label>
+
+  <label class="filters__control">
+    <span>Temporada</span>
+    <select [value]="selectedSeason" (change)="onSeasonSelected($event)">
+      <option value="all">Todas</option>
+      @for (season of seasonOptions; track season) {
+      <option [value]="season">Temporada {{ season }}</option>
+      }
+    </select>
+  </label>
+
+  <label class="filters__control">
+    <span>Orden</span>
+    <select [value]="sortOrder" (change)="onSortSelected($event)">
+      <option value="asc">Mas antiguos</option>
+      <option value="desc">Mas recientes</option>
+    </select>
+  </label>
+</section>

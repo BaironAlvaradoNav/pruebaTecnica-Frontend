@@ -1,0 +1,68 @@
+﻿<main class="episodes-page">
+  <header class="episodes-page__header">
+    <p class="episodes-page__eyebrow">Prueba tecnica frontend - Angular</p>
+    <h1>Rick and Morty API de episodios</h1>
+    <p class="episodes-page__subtitle">
+      Listado interactivo de episodios consumiendo la API publica de Rick and Morty.
+    </p>
+  </header>
+
+  <app-episode-filters
+    [query]="searchQuery"
+    [selectedSeason]="selectedSeason"
+    [seasonOptions]="seasonOptions"
+    [sortOrder]="sortOrder"
+    (queryChange)="onQueryChanged($event)"
+    (seasonChange)="onSeasonChanged($event)"
+    (sortChange)="onSortChanged($event)"
+  ></app-episode-filters>
+
+  @if (isLoading) {
+  <section class="state state--loading" aria-live="polite">
+    <p>Cargando episodios...</p>
+  </section>
+  } @else if (errorMessage) {
+  <section class="state state--error" aria-live="assertive">
+    <h2>Ups, no pudimos cargar los episodios</h2>
+    <p>{{ errorMessage }}</p>
+    <button type="button" (click)="retryLoad()">Reintentar</button>
+  </section>
+  } @else if (!totalResults) {
+  <section class="state state--empty" aria-live="polite">
+    <h2>No hay resultados</h2>
+    <p>Prueba ajustando los filtros o limpiando la busqueda.</p>
+  </section>
+  } @else {
+  <section class="results" aria-live="polite">
+    <p class="results__summary">
+      Mostrando {{ fromResult }}-{{ toResult }} de {{ totalResults }} episodios.
+    </p>
+
+    <app-episode-list
+      [episodes]="paginatedEpisodes"
+      (episodeSelected)="openEpisodeDetail($event)"
+    ></app-episode-list>
+
+    <nav class="pagination" aria-label="Paginacion de episodios">
+      <button type="button" (click)="previousPage()" [disabled]="currentPage <= 1">
+        Anterior
+      </button>
+      <p>Pagina {{ currentPage }} de {{ totalPages }}</p>
+      <button
+        type="button"
+        (click)="nextPage()"
+        [disabled]="currentPage >= totalPages"
+      >
+        Siguiente
+      </button>
+    </nav>
+  </section>
+  }
+
+  <app-episode-detail-modal
+    [isOpen]="selectedEpisode !== null"
+    [episode]="selectedEpisode"
+    [characters]="detailCharacters"
+    (close)="closeEpisodeDetail()"
+  ></app-episode-detail-modal>
+</main>

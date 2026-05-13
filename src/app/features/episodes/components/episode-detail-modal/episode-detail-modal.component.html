@@ -1,0 +1,62 @@
+@if (isOpen) {
+<div class="modal-backdrop" (click)="onBackdropClick($event)">
+  @if (episode; as currentEpisode) {
+  <section
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-labelledby]="'episode-title-' + currentEpisode.id"
+  >
+    <header class="modal__header">
+      <div>
+        <p class="modal__code">{{ currentEpisode.code }}</p>
+        <h2 [id]="'episode-title-' + currentEpisode.id">{{ currentEpisode.name }}</h2>
+      </div>
+      <button
+        type="button"
+        class="modal__close"
+        (click)="close.emit()"
+        aria-label="Cerrar detalle"
+      >
+        X
+      </button>
+    </header>
+
+    <dl class="modal__meta">
+      <div>
+        <dt>Fecha de estreno</dt>
+        <dd>{{ currentEpisode.airDate }}</dd>
+      </div>
+      <div>
+        <dt>Temporada</dt>
+        <dd>{{ currentEpisode.season }}</dd>
+      </div>
+      <div>
+        <dt>Numero de episodio</dt>
+        <dd>{{ currentEpisode.numberInSeason }}</dd>
+      </div>
+    </dl>
+
+    <section class="modal__characters" aria-live="polite">
+      <h3>Personajes destacados</h3>
+
+      @if (!characters.length) {
+      <p class="modal__message">No hay personajes disponibles para este episodio.</p>
+      } @else {
+      <ul>
+        @for (character of characters; track character.id) {
+        <li>
+          <img [src]="character.image" [alt]="character.name" loading="lazy" />
+          <div>
+            <p>{{ character.name }}</p>
+            <span>{{ character.species }} - {{ character.status }}</span>
+          </div>
+        </li>
+        }
+      </ul>
+      }
+    </section>
+  </section>
+  }
+</div>
+}

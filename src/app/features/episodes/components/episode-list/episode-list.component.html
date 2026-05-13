@@ -1,0 +1,21 @@
+<div class="episode-grid">
+  @for (episode of episodes; track episode.id) {
+  <article class="episode-card">
+    <button type="button" class="episode-card__button" (click)="selectEpisode(episode)">
+      <span class="episode-card__badge">{{ episode.code }}</span>
+      <h3>{{ episode.name }}</h3>
+      <dl>
+        <div>
+          <dt>Temporada</dt>
+          <dd>{{ episode.season }}</dd>
+        </div>
+        <div>
+          <dt>Estreno</dt>
+          <dd>{{ episode.airDate }}</dd>
+        </div>
+      </dl>
+      <span class="episode-card__cta">Ver detalle</span>
+    </button>
+  </article>
+  }
+</div>
